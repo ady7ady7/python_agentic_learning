@@ -4,6 +4,20 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-11-30 | Week 15 Day 1 | Score: 65% | Difficulty: 5/10 | ~45 min (light start)
+**Covered:** new direction after a career-doubt talk: MLflow paused as a topic (returns inside the
+project), focus on pandas volume + vectorization, stats, ML classification, DE practices. New
+project: NQ US session open, classify the rest of the session from context known by 9:45.
+Warm-up slow vs fast: loop ~6 s, apply 0.8 s, vectorized 0.8 ms. Leveling quiz (pandas/stats/DE).
+Raw brainstorm: 6 hypotheses (discovery open + low vol, test of nearer prior-day extreme,
+first-hour range MR, overnight-extreme sweeps, gap fade) - saved in project4 folder.
+**Problems / gaps:** read 814 us vs 801 ms as "not a big difference" (1000x); `%timeit` inside the
+loop instead of `%%timeit` on the cell. `transform` usage, merge with duplicate keys (rows
+multiply), chained assignment, p-value definition, OLTP vs OLAP, idempotent vs incremental.
+**Reinforce next:** research brief vs his hypotheses; transform + merge validate in warm-ups;
+weekly quiz W14 still to do.
+
+---
 ## 2026-11-27 | ML Phase - Week 14 Day 5 | Score: 75% | Difficulty: 5/10 | ~1h
 **Covered:** decision: training data stays on the Dukascopy CSV, live runs on Twelve Data - treated
 as an out-of-sample experiment, noted in a docstring in retrain.py. `__main__` wired end to end:
