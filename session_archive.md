@@ -4,6 +4,20 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-01 | Week 15 Day 2 | Score: 62% | Difficulty: 5/10 | ~2h
+**Covered:** quiz W14 (39/80). Warm-up: `groupby().transform()` concept, version B (agg + merge
+back) of bar range / daily mean range; merge trap - merging a whole duplicated day multiplied
+rows (366k -> 435k), `validate='m:1'` raised MergeError; transform can't multiply rows. Research
+brief with sources (project4/01_research_brief.md); long open-ended response in 02_hypotheses_v2.md:
+H1 reframed as "discovery open after low recent vol -> vol/trend expansion", multi-day range trap,
+long/short split, boolean-feature idea, question on what replaces arbitraged effects.
+**Problems / gaps:** quiz: mutable default `end=dt.date.today()` (0/10), `runs/` without colon,
+log_model name vs register_model, Q4 margin without the noise argument. Warm-up versions A
+(loop) and C (transform), timings and equality check not done. Task 3b (H1/H2/H5 in measurable
+form: condition / outcome / base rate) not done - needed before any data exploration.
+**Reinforce next:** 3b measurable hypotheses first; default-argument trap; transform timing vs loop.
+
+---
 ## 2026-11-30 | Week 15 Day 1 | Score: 65% | Difficulty: 5/10 | ~45 min (light start)
 **Covered:** new direction after a career-doubt talk: MLflow paused as a topic (returns inside the
 project), focus on pandas volume + vectorization, stats, ML classification, DE practices. New
