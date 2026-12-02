@@ -70,3 +70,45 @@ I'd also be interested to ask you to try to proactively THINK of logical consequ
 
 
 
+2.12.2026
+Hypothesees:
+
+H1:
+- prior range - prior RTH 9:30-16:00, previous day
+- check open > PDH and open < PDL separately, as indices generally have an upward drift :)); obviously the idea is that open outside the range that was balance suggests a directional imbalance towards that direction and/or a fake move towards that direction :))
+- open = open of the 9:30 bar
+- low recent vol = IV in the lowest quartile relevant to the latest 20-50 days
+- strong/large gaps also signify RELATIVE (in ATR or open-to-close ratio or whatever, but relative) - probably high quartile of the latest XX-XX days
+
+- I might also expect this to be directional move towards the GAP
+
+H2:
+- price touches nearer extreme within 9:45-16:00 - bool
+- price touches midpoint within 9:45-16:00 bool
+- price touches both extremes within 9:45-16:00 - bool
+- if price breaks out any extreme (with a 1h cooldown, so that WE DON'T COUNT EVERY TOUCH as a separate one), it has a relatively high chance to come back to the midpoint - bool
+- if price breaks out any extreme (with a 1h cooldown, so that WE DON'T COUNT EVERY TOUCH as a separate one), it has a relatively high chance to come back to the other extreme - bool
+- if price breaks out any extreme (with a 1h cooldown, so that WE DON'T COUNT EVERY TOUCH as a separate one), it has a relatively high chance to close within the previous RTH range - bool
+- if price breaks out any extreme (with a 1h cooldown, so that WE DON'T COUNT EVERY TOUCH as a separate one), it has a relatively high chance to close within the opening range (9:30-9:45) - bool
+
+H5:
+- the logic is that nightly moves are made with low volatility, hollow order book scenario, so they're not AS IMPORTANT as moves during the RTH hours, and they can be corrected
+- strong overnight move - based on relative ATR quartile; ATR ratio to the previous RTH session - quartiles; Relative measures based on the last 20-50 days and the previous day as well
+- yday close is pretty obvious
+- comparison of coming back to that level based on standard volatility noise and with/without that strong overnight move
+- worth checking with direction bias - longs vs shorts
+
+H6 (extra):
+- expansion out of noise band (pasmo szumu = σ(t) = średni |ruch od otwarcia 09:30| o tej minucie z 14 poprzednich dni. Granice: max(otwarcie, wczorajsze zamknięcie) × (1 + σ) i min(…) × (1 − σ).)  after a CALM open (quantiles), as the market opens in the PREVIOUS day range
+- directional expansion?
+- mean reversion?
+
+H7 (extra):
+- expansion out of noise band (pasmo szumu = σ(t) = średni |ruch od otwarcia 09:30| o tej minucie z 14 poprzednich dni. Granice: max(otwarcie, wczorajsze zamknięcie) × (1 + σ) i min(…) × (1 − σ).)  after a CALM open (quantiles), as the market opens out of yesterday's RTH range
+- directional expansion?
+- mean reversion?
+
+
+Shared:
+- as for ATRs/IV quantiles, it's worth checking a few different windows, ATR14/ATR 20 as a standard ; IV as a quartile from the lastest 30 sessions
+

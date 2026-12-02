@@ -4,6 +4,21 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-02 | Week 15 Day 3 | Score: 70% | Difficulty: 5/10 | ~2h (session over-scoped)
+**Covered:** done solo, docs only. Warm-up: transform version + timing, frozen default argument
+fixed with `None` pattern. NQ data: UTC -> ET with tz_localize/tz_convert, vault split changed to
+2020-2024 explore / 2025-2026 test (frozen from now), 267 bars/day explained (16:15-17:55 break).
+Hypotheses v2: H2 expanded into features (midpoint, both extremes, breakout with 1h cooldown),
+H5 mechanism (thin overnight book), new H6/H7: noise band x open inside/outside prior range.
+Decisions: ATR14; calm = ATR14 below 25th pct of last 30 sessions (realized vol, no IV yet).
+**Problems / gaps:** RTH filter `minute >= 30` applied to every hour (~34 bars instead of 78);
+bar counts done on full day, not RTH; Friday low count is no evening session, not holidays;
+`%%timeit` UnboundLocalError (cell runs as a function, `df = df.merge` makes df local);
+equality check via `.values.all()`. H1/H5 tables, outcomes and base rates not written.
+**Reinforce next:** RTH filter + valid-day rules as DQ checks (78 / 42 bars, 2022-03-16 anomaly);
+H1/H5 tables with one value per decision.
+
+---
 ## 2026-12-01 | Week 15 Day 2 | Score: 62% | Difficulty: 5/10 | ~2h
 **Covered:** quiz W14 (39/80). Warm-up: `groupby().transform()` concept, version B (agg + merge
 back) of bar range / daily mean range; merge trap - merging a whole duplicated day multiplied

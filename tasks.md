@@ -1,1 +1,1 @@
-Note: Week 15 Day 2 complete. Research brief and hypotheses v2 in project4_nq_open_classification/. Measurable H1/H2/H5 (task 3b) carried to Day 3.
+Note: Week 15 Day 3 complete. Decisions: ATR14, calm = ATR14 below 25th pct of last 30 sessions, split 2020-2024 explore / 2025-2026 test (frozen). Next: H1/H5 tables, RTH filter fix, valid-day DQ checks.
