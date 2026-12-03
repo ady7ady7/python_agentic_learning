@@ -4,6 +4,21 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-03 | Week 15 Day 4 | Score: 70% | Difficulty: 5/10 | ~2h (over-scoped again)
+**Covered:** (score raised 65 -> 70 for the silver design call) project 4 re-scoped from an external brief: classify rest-of-session volatility
+(calm / normal / explosive) at 10:30, not direction; plan in project4/04_project_plan.md, NQ M1
+2016-2026, split 2016-2024 / holdout 2025-2026. DE: bronze Parquet (224 MB CSV -> 115 MB, types
+kept), days table with named agg, has_0930, `np.select` statuses; 2017-07-03 found as worst day.
+His design call (correct): silver must not drop non-valid days - keep all bars with session +
+day_status, filter for the model only in gold (prior-day features, rolling windows, overnight).
+**Problems / gaps:** RTH window ended at 15:00 (331 bars), `np.select` choices swapped vs
+conditions, silver saved as daily rows not bars, reconcile asserts compared objects with
+themselves, checks via print not assert, valid days per year counted all days. Code in the
+notebook, `build_data.py` still a skeleton.
+**Reinforce next:** move code into build_data.py with the new silver design (all sessions,
+session trade_date from 18:00); independent counts in reconciliation; quiz W15.
+
+---
 ## 2026-12-02 | Week 15 Day 3 | Score: 70% | Difficulty: 5/10 | ~2h (session over-scoped)
 **Covered:** done solo, docs only. Warm-up: transform version + timing, frozen default argument
 fixed with `None` pattern. NQ data: UTC -> ET with tz_localize/tz_convert, vault split changed to

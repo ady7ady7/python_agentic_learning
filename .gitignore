@@ -12,3 +12,7 @@ xauusd_m5_et.csv
 project4_trend_regime/
 xauusd_m5_utc-6_backup.csv
 interview_prep.md
+
+# project 4 data (bronze/silver parquet, VIX)
+project4_nq_open_classification/data/
+usatechidxusd_m1_2015-12-18_to_2026-12-18.csv

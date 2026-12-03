@@ -1,1 +1,1 @@
-Note: Week 15 Day 3 complete. Decisions: ATR14, calm = ATR14 below 25th pct of last 30 sessions, split 2020-2024 explore / 2025-2026 test (frozen). Next: H1/H5 tables, RTH filter fix, valid-day DQ checks.
+Note: Week 15 Day 4 complete. Plan in project4_nq_open_classification/04_project_plan.md. Next: build_data.py with silver keeping all bars (session + day_status), filtering only in gold.
