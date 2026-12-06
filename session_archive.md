@@ -4,7 +4,7 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
-## 2026-12-04 | Week 15 Day 5 | Score: 75% (blocks 1-2, quiz pending) | Difficulty: n/a
+## 2026-12-04 | Week 15 Day 5 | Score: 76% (45/60 + quiz 31/40) | Difficulty: n/a
 **Covered:** warm-up (dict comprehension via `.items()`, named agg, transform share) 10/10.
 build_data.py final: session_date (+6h), session labels from minutes since midnight, days table
 with FULL_DAY_BARS constant, silver = all bars + day status via merge `validate='m:1'`, asserts
@@ -15,7 +15,7 @@ instead of prints, independent reconciliation - the RTH count check caught the s
 "every bar labelled" check; `fillna('no_rth')` not assigned (4 sessions: 2018-12-05, 2021-04-02,
 2023-04-07, 2025-01-09); valid days per year still counts all statuses; constants redefined in
 `__main__`. Confusion between per-bar `session` and per-day `day_status`.
-**Reinforce next:** quiz W15 (40 pts, Saturday); the 4 fixes above; then gold / target in
+**Reinforce next:** quiz W15 done 31/40 (weak: localize vs convert, reconciliation definition, PDH/PDL after early close); the 4 fixes above; then gold / target in
 01_target_features.ipynb.
 
 ---
