@@ -3,12 +3,49 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-RAW_PATH = Path('usatechidxusd_m1_2015-12-18_to_2026-12-18.csv')
+
+INSTRUMENT = {
+    'name': 'nq',
+    'raw_path': Path('usatechidxusd_m1_2015-12-18_to_2026-12-18.csv'),
+    'tz': 'America/New_York',
+    'rth_start': 570,          # 09:30, minutes since midnight
+    'rth_end': 959,            # 15:59 (last RTH bar)
+    'post_end': 1079,          # 17:59, post = rth_end+1 .. post_end
+    'session_roll_hours': 6,   # session date starts 18:00 (futures day)
+    'full_day_bars': 390,
+}
+
+'''
+| Setting | US indices (NQ, ES, YM, RTY) | DAX |
+|---|---|---|
+| Dukascopy symbol | USATECHIDXUSD, USA500IDXUSD, USA30IDXUSD (RTY: check the name in Dukascopy) | DEUIDXEUR |
+| `tz` | `America/New_York` | `Europe/Berlin` |
+| RTH (cash session) | 09:30-16:00 | Xetra 09:00-17:30 |
+| `rth_start` / `rth_end` | 570 / 959 | 540 / 1049 |
+| `post_end` | 1079 (17:59, before the 18:00 restart) | 1319 (21:59, futures trade until 22:00) |
+| `session_roll_hours` | 6 (new day at 18:00) | 0 (futures day starts ~01:00, so calendar date = session date) |
+| `full_day_bars` | 390 | 510 |
+| Early close | 13:00 ET (day after Thanksgiving, Jul 3 / Dec 24 some years), ~210 bars | rare (Xetra usually closed Dec 24 / 31 instead) - check in the data |
+'''
+
+# Before using a new instrument, verify the CSV time zone and
+# the open on the data** (biggest bar of the day at the cash open, as we did for NQ). 
+# CFD hours at Dukascopy can differ from the exchange's!
+
+
+
+RAW_PATH = Path('usatechidxusd_m1_2015-12-18_to_2026-12-18.csv') #adjust accordingly
 DATA_DIR = Path('project4_nq_open_classification/data')
-BRONZE_PATH = DATA_DIR / 'bronze_nq_m1.parquet'
-SILVER_BARS_PATH = DATA_DIR / 'silver_nq_m1.parquet'
-DAYS_PATH = DATA_DIR / 'silver_days.parquet'
+
+BRONZE_PATH = DATA_DIR / f"bronze_{INSTRUMENT['name']}_m1.parquet"
+SILVER_BARS_PATH = DATA_DIR / f'silver_{INSTRUMENT['name']}_m1.parquet'
+DAYS_PATH = DATA_DIR / f'silver_{INSTRUMENT['name']}_days.parquet'
 FULL_DAY_BARS = 390
+
+
+
+
+
 
 
 def build_bronze(raw_path):
@@ -87,7 +124,8 @@ def build_silver_bars(bronze, days):
     
     
     silver_bars = bronze.merge(days[['session_date', 'status']], how = 'left', on = 'session_date', validate = 'm:1')
-    silver_bars['status'] = silver_bars['status'].fillna('no_rth')
+    silver_bars = silver_bars.rename(columns = {'status': 'day_status'})
+    silver_bars['day_status'] = silver_bars['day_status'].fillna('no_rth')
     valid_days = silver_bars['session_date'].nunique()
     
     return silver_bars, days, valid_days
@@ -100,7 +138,15 @@ def reconcile(raw_rows, bronze, days, silver_bars):
     assert len(silver_bars) == len(bronze), 'Silver has a different number of bars than bronze!'
     assert (silver_bars['session'] == 'rth').sum() == days['n_bars'].sum(), 'Silver bars has a different number of rth bars than rth session!'
     assert days['status'].value_counts().sum() == len(days) 
+    
+    valid = days[days['status'] == 'valid']
+    assert valid['has_0930'].all(), 'A valid day without a 09:30 bar'
+    assert (valid['n_bars'] == FULL_DAY_BARS).all(), 'A valid day without a full RTH'
+    
     assert silver_bars['session'].notna().all(), 'There is at least one N/A session'
+    assert silver_bars['day_status'].notna().all(), 'There is at least one N/A day status'
+    
+    print(pd.crosstab(days['year'], days['status']))
 
 
 if __name__ == '__main__':
@@ -123,12 +169,6 @@ if __name__ == '__main__':
     silver_df.to_parquet(SILVER_BARS_PATH)
     print('Daily silver data properly saved into Parquet')
 
-
-    RAW_PATH = Path('usatechidxusd_m1_2015-12-18_to_2026-12-18.csv')
-    DATA_DIR = Path('project4_nq_open_classification/data')
-    BRONZE_PATH = DATA_DIR / 'bronze_nq_m1.parquet'
-    SILVER_BARS_PATH = DATA_DIR / 'silver_nq_rth_m1.parquet'
-    DAYS_PATH = DATA_DIR / 'silver_days.parquet'
 
     valid_days_per_year = daily_bronze_df.groupby(['year']).agg(
         valid_days = ('status', 'count')

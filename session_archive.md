@@ -4,6 +4,20 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-07 | Week 16 Day 1 | Score: 72% (36/50, block 3 moved to W16D2) | Difficulty: n/a
+**Covered:** warm-up (dict comprehension over a config dict with inclusive minute count, named agg,
+filtered agg) 10/10. build_data.py: session default 'overnight', `day_status` renamed and
+`fillna('no_rth')` assigned, constants in `__main__` removed, asserts for labelled bars and for
+valid days (full RTH + 09:30 bar, filtered to valid first), crosstab year x status, INSTRUMENT
+config dict with US / DAX settings in a comment block, file names from the instrument name.
+**Problems / gaps:** INSTRUMENT dict defined but not used - 570/959/960/1079, +6h, the time
+zone, 390, '09:30'/'15:59' and RAW_PATH still hardcoded, so switching to DAX would only rename
+files; old `valid_days_per_year` (counts all statuses) still printed; `~x.any()` on a single
+value (use `not`); `iloc` with a boolean mask (works only on a 0..n index, use `bars[mask]`).
+**Reinforce next:** wire the config dict into every function; gold step 1 (window vs rest range)
+first thing in W16D2, then sigma(t).
+
+---
 ## 2026-12-04 | Week 15 Day 5 | Score: 76% (45/60 + quiz 31/40) | Difficulty: n/a
 **Covered:** warm-up (dict comprehension via `.items()`, named agg, transform share) 10/10.
 build_data.py final: session_date (+6h), session labels from minutes since midnight, days table

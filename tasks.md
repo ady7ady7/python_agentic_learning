@@ -1,1 +1,1 @@
-Note: Week 15 Day 5 complete. Quiz W15 pending (weekend_quiz_w15.md).
+Note: Week 16 Day 1 complete except Block 3 (gold step 1), moved to the start of Week 16 Day 2.
