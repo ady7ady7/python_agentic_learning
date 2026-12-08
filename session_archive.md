@@ -4,6 +4,22 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-08 | Week 16 Day 2 | Score: 74% | Difficulty: 6/10 | ~2h
+**Covered:** project 4 (NQ) paused - direction change to project 5: e-commerce clickstream (Kaggle
+REES46, Oct + Nov 2019), PySpark + Airflow, real ML later. PySpark 4.3.0 set up (Hadoop 3.5.0,
+winutils 3.4.0 in C:\hadoop for Parquet writes on Windows). Explicit StructType (category_id as
+long), lazy evaluation. pandas vs Spark on Nov (9 GB): pandas full read 1m18s / 10.5 GB RAM,
+usecols 40s / 2.9 GB, Spark read + groupBy(day, type) 12.5s. October: 40.8M views, 927k carts,
+743k purchases, 55 views per purchase (~1.8%), nulls category_code 32% / brand 14%. README with
+5 business questions. Spark syntax partly looked up online / with an LLM (new tool).
+**Problems / gaps:** count_distinct(user_id, user_session) counts combinations, not users and
+sessions separately; no pandas aggregation / equality check vs Spark, no written answers in
+block 4; README questions lack the columns needed and the "can this data answer it" check
+("churn" is ambiguous: drop-off inside a session vs a customer not coming back).
+**Reinforce next:** separate distinct counts; carts < purchases ratio looks suspicious (missing
+cart events?) - first data-quality question for silver; sessions and funnel in Spark.
+
+---
 ## 2026-12-07 | Week 16 Day 1 | Score: 72% (36/50, block 3 moved to W16D2) | Difficulty: n/a
 **Covered:** warm-up (dict comprehension over a config dict with inclusive minute count, named agg,
 filtered agg) 10/10. build_data.py: session default 'overnight', `day_status` renamed and
