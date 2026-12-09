@@ -4,6 +4,23 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-09 | Week 16 Day 3 | Score: 72% | Difficulty: 8 -> 6-7/10 | ~1h
+**Covered:** separate distinct counts with a comprehension in one select (3.02M users, 9.24M
+sessions, 3.06 sessions per user). Cart puzzle in Spark: 30,220 duplicate rows (0.07%), 337,699 of
+629,560 buying sessions (54%) have no cart event, carts/purchases per day jumps (0.86 -> 1.62).
+Session flags via F.max(F.when(...)), daily counts via F.sum(F.when(...)). Toy partitionBy +
+dynamic overwrite works. bronze.py started: get_spark, read_raw, to_bronze (timestamp parse,
+month, ingested_at) tested on 5 rows. Fixed Windows "Python worker failed to connect back"
+(PYSPARK_PYTHON = sys.executable, restart kernel). Session was over-scoped - asserts, idempotency
+runs and README moved to next session. Scored on 65 pts in scope (47/65).
+**Problems / gaps:** hypotheses not written before the code (used the scaffold's ideas), no
+final conclusion on the funnel; month format 'M-y' gives '10-2019' instead of '2019-10' (not
+sortable, breaks the month == argument check); limit(5) left inside to_bronze; bronze.py sits in
+the project root, not src/; `bronze = bronze.to_bronze(raw)` shadows the module.
+**Reinforce next:** F.select + action vs Column recipes; finish bronze.py (write, 3 asserts,
+Oct/Nov/Oct rerun), funnel conclusion from the cart puzzle, README questions.
+
+---
 ## 2026-12-08 | Week 16 Day 2 | Score: 74% | Difficulty: 6/10 | ~2h
 **Covered:** project 4 (NQ) paused - direction change to project 5: e-commerce clickstream (Kaggle
 REES46, Oct + Nov 2019), PySpark + Airflow, real ML later. PySpark 4.3.0 set up (Hadoop 3.5.0,
