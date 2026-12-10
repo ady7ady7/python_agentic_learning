@@ -4,6 +4,22 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-10 | Week 16 Day 4 | Score: 81% | Difficulty: 7/10 | ~1h30
+**Covered:** bronze layer finished: bronze.py moved to src/, month 'yyyy-MM', limit removed,
+write_bronze partitioned by month, check() reading back from disk, __main__ with sys.argv. Runs
+Oct, Nov, Oct from the terminal: Oct 42,448,764 rows (= CSV), Nov 67,501,979, Oct rerun kept 43
+files and the same count, Nov untouched - idempotent. Parquet 1.4 GB vs 5.3 GB CSV (Oct).
+Warm-up: nulls per column via comprehension in select + dict comprehension filter (category_code
+13.5M, brand 6.1M, user_session 2); views/purchases per brand with F.sum(F.when). Scored on
+blocks 0-2 (65/80); block 3 (funnel conclusion, README) not reached - session over-scoped.
+**Problems / gaps:** conversion inverted (views / purchases = 205 is views per purchase, and an
+unweighted mean over brands; shop-wide is 54.9 views per purchase) - the 205 went into the README;
+assert 3 (month == argument) missing; size comment missing; Column recipes called like functions
+(`per_brand(F.avg(...))`); referencing columns inside agg before they exist. Focus issues lately.
+**Reinforce next:** Spark agg -> withColumn order; recipe + select + action; back to seaborn /
+stats / ML on aggregated Spark output (toPandas) so they are not forgotten.
+
+---
 ## 2026-12-09 | Week 16 Day 3 | Score: 72% | Difficulty: 8 -> 6-7/10 | ~1h
 **Covered:** separate distinct counts with a comprehension in one select (3.02M users, 9.24M
 sessions, 3.06 sessions per user). Cart puzzle in Spark: 30,220 duplicate rows (0.07%), 337,699 of
