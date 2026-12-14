@@ -4,6 +4,19 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-11 | Week 16 Day 5 | Score: 58% | Difficulty: n/a | light Friday
+**Covered:** weekly quiz W16 23/40 (Spark recipes vs actions, agg -> withColumn, session flags,
+max vs sum over F.when, partitions + dynamic overwrite, idempotency, read-back checks, average of
+rates vs overall rate). README questions annotated 12/20 - good ideas (LTV, seasonality,
+clustering of users), churn meanings described.
+**Problems / gaps:** Q1 recipe vs result 0/5 (2nd time this week); F.when without otherwise gives
+null, not 0; partitions/dynamic overwrite "don't know"; idempotency confused with incremental
+load. README: 205 still in Q1 (should be 54.9), columns vague, churn meaning not picked, Q4
+seasonality not answerable with Oct-Nov only.
+**Reinforce next:** recipe -> select -> action; F.when null; dynamic overwrite; idempotency
+definition; back to seaborn + stats on a small gold table.
+
+---
 ## 2026-12-10 | Week 16 Day 4 | Score: 81% | Difficulty: 7/10 | ~1h30
 **Covered:** bronze layer finished: bronze.py moved to src/, month 'yyyy-MM', limit removed,
 write_bronze partitioned by month, check() reading back from disk, __main__ with sys.argv. Runs
