@@ -4,6 +4,21 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-14 | Week 17 Day 1 | Score: 64% | Difficulty: n/a | -
+**Covered:** warm-up on a toy DataFrame: recipe -> select -> first() -> Row['total']; F.when
+without otherwise gives null, avg skips nulls (1.0 vs 0.75). First gold table: bronze ->
+groupBy(dayofweek, hour) -> views/purchases -> toPandas (168 rows). Seaborn heatmap weekday x
+hour + line chart by hour. Proportions z-test weekend vs weekday (after corrections): weekend
+1.80% vs weekday 1.49%, p ~ 0, +0.31 pp, +21% relative. Scored on blocks 0-2 (32/50).
+**Problems / gaps:** conversion inverted (views / purchases) for the 3rd session; gold CSV still
+holds the per-brand table; by_hour summed the conversion column (quiz Q8 again); weekend as
+dow >= 5 (Thu-Sat) instead of isin([1, 7]); ztest fed row counts instead of purchase / view sums.
+The test was introduced without explaining its inputs - my fault; redo tomorrow.
+**Reinforce next:** fix gold conversion + by_hour first; proportions test again with a proper
+definition, trading analogy and different data; high-volume Spark aggregation drills (he asked
+explicitly for many more small exercises to make the patterns automatic).
+
+---
 ## 2026-12-11 | Week 16 Day 5 | Score: 58% | Difficulty: n/a | light Friday
 **Covered:** weekly quiz W16 23/40 (Spark recipes vs actions, agg -> withColumn, session flags,
 max vs sum over F.when, partitions + dynamic overwrite, idempotency, read-back checks, average of
