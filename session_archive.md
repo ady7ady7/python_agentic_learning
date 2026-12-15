@@ -4,6 +4,24 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-15 | Week 17 Day 2 | Score: 77% | Difficulty: 6/10 | ~2h+
+**Covered:** gold table fixed (purchases / views, 168 rows re-saved). 13 Spark drills on October
+bronze with check values: one number via select + first()['x'], filter + avg, groupBy count,
+count_distinct per group, to_date per day, events per session (4.59), revenue per brand, price
+buckets with chained F.when. Own approach: 0/1 event columns via F.when(...).otherwise(0), then
+F.sum - and ratios of sums inside agg, both valid. Proportions test redone with definition,
+trading analogy and an input table: toy, strategies C vs D (p = 0.21), apple vs samsung
+(3.79% vs 3.60%, p ~ 1e-49, +5.3% relative).
+**Problems / gaps:** B3 did not filter purchases first (counted all users, not buyers) - noticed
+the mismatch but didn't fix; C3 averaged the per-event purchase flag (0.0175) instead of a
+per-session flag (0.068); D2a and the a-vs-b comment missing; by_hour fix not visible. p read as
+"21% it's luck" - p is how often luck alone would give a gap this big if rates were equal; pp
+difference and weekend comparison missing in 2c. D2b: his 0.0067 is correct (zero-purchase
+brands count as 0); my check 0.0116 dropped them via F.when null - my error.
+**Reinforce next:** filter before group (B3), grain of a flag - per event vs per session (C3);
+more drills, fewer new things; p-value wording.
+
+---
 ## 2026-12-14 | Week 17 Day 1 | Score: 64% | Difficulty: n/a | -
 **Covered:** warm-up on a toy DataFrame: recipe -> select -> first() -> Row['total']; F.when
 without otherwise gives null, avg skips nulls (1.0 vs 0.75). First gold table: bronze ->
