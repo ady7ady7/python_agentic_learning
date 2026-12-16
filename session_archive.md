@@ -4,6 +4,15 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-16 | Week 17 Day 3 | Score: 90% | Difficulty: 4-5/10 | ~10 min (mini session)
+**Covered:** toy table drills on yesterday's misses: distinct users per brand without vs with a
+purchase filter first (2/3 vs 1/1); share of sessions with a purchase via per-session max flag
+then avg (0.5), explained vs the per-event average.
+**Problems / gaps:** per-event version (step 1 of drill 2) not run, only described; "number of
+sessions" should be "share of sessions".
+**Reinforce next:** keep high-volume Spark drills; per-event vs per-session grain on real data.
+
+---
 ## 2026-12-15 | Week 17 Day 2 | Score: 77% | Difficulty: 6/10 | ~2h+
 **Covered:** gold table fixed (purchases / views, 168 rows re-saved). 13 Spark drills on October
 bronze with check values: one number via select + first()['x'], filter + avg, groupBy count,
