@@ -4,6 +4,16 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-17 | Week 17 Day 4 | Score: 93% (Block 0 only, 28/30) | Difficulty: 4/10 | ~20 min
+**Covered:** 5 drills on October, all matching check values: distinct buyers (347 118), avg price
+per event type, top purchase categories (filter first), sessions per user (bot-like user with
+7 400 sessions), electronics vs rest conversion from sums (0.0281 vs 0.0117, null group 0.0131).
+**Problems / gaps:** `.desc()` attached to the DataFrame instead of the column; row-level division
+inside `agg` (MISSING_AGGREGATION) - fixed to `F.sum / F.sum`. D4 comment (bot? silver?) missing.
+**Reinforce next:** Blocks 1-2 (sessions table, views_capped chart) moved to W17D5.
+Felt more confident with the patterns.
+
+---
 ## 2026-12-16 | Week 17 Day 3 | Score: 90% | Difficulty: 4-5/10 | ~10 min (mini session)
 **Covered:** toy table drills on yesterday's misses: distinct users per brand without vs with a
 purchase filter first (2/3 vs 1/1); share of sessions with a purchase via per-session max flag
