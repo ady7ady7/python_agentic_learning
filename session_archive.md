@@ -4,6 +4,19 @@
 <!-- Format: date | score | difficulty | 5–10 lines max per entry -->
 
 ---
+## 2026-12-18 | Week 17 Day 5 | Score: 60% | Difficulty: 5/10 | ~1h
+**Covered:** first session-level table from October in one `agg` (user_id, n_events, n_views,
+n_carts, has_purchase, n_products, start/end) + duration via `unix_timestamp`; written to
+`data/gold/sessions_oct`. All checks match (9 244 421 rows, has_purchase 0.0681, n_views 4.41,
+mean duration 1 042 s, median 63 s). Purchase rate per `views_capped` with `F.least`: 1 view
+0.031 -> 2 views 0.088, flat ~0.085-0.095 after; noted the ~2.8x jump.
+**Problems / gaps:** Spark code fully correct; deliverables missing - warm-up W1/W2, read-back
+(checks ran on the in-memory df), mean vs median comment, seaborn chart, 0-view and causation
+comments. Checks done as 5 separate selects instead of one.
+**Reinforce next:** Monday warm-up = finish the chart + 3 missing comments; weekly quiz W17.
+Spark syntax "no longer wild" - patterns sticking.
+
+---
 ## 2026-12-17 | Week 17 Day 4 | Score: 93% (Block 0 only, 28/30) | Difficulty: 4/10 | ~20 min
 **Covered:** 5 drills on October, all matching check values: distinct buyers (347 118), avg price
 per event type, top purchase categories (filter first), sessions per user (bot-like user with
